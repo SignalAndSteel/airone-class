@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* The store's colours, type and HeroUI theme live in app/(store)/brand.css and lab.css. */
+body {
+  margin: 0;
+  background: #f4f4f0;
+}

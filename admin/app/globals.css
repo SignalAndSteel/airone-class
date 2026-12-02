@@ -1,0 +1,347 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/*
+ * Aironé Ops theme. Brand colours come from brand/theme.css. Components use only the
+ * semantic tokens below (--text, --panel, --side-*, --tone-*), never raw hex, so a
+ * "look" only has to redefine tokens.
+ *
+ * Looks (set on <html data-look>, see app/layout.tsx):
+ *   b  Bone Gallery  — ivory and ink, quiet (default)
+ *   a  Noir Atelier  — dark, champagne gold, closest to the live site
+ *   c  Scent Atlas   — warm paper, ink sidebar, scent-tone accents
+ */
+:root {
+  /* Brand constants */
+  --bone: #ffffff;
+  --ivory: #fafafa;
+  --ink: #14110d;
+  --noir: #0c0a07;
+  --smoke: #6b6258;
+  --ash: #ddd3c2;
+  --champagne: #b8935a;
+  --champagne-deep: #8a6a3a;
+  --champagne-light: #e8d2a4;
+  --ember: #6b2a14;
+  --scent-citrus: #d1ab64;
+  --scent-woods: #775945;
+  --scent-saffron: #c7664c;
+  --scent-coastal: #71aaae;
+
+  /* ---- Look B: Bone Gallery (default) ---- */
+  --page: #f7f5f1;
+  --panel: #ffffff;
+  --text: var(--ink);
+  --text-muted: var(--smoke);
+  --title: var(--ink);
+  --line: #e6dfd3;
+  --row-line: #f0ebe3;
+  --row-hover: #faf8f4;
+  --deco: #ddd3c2;
+  --track: #ece6dc;
+  --note: #faf6ef;
+  --side-bg: #ffffff;
+  --side-text: var(--ink);
+  --side-muted: var(--smoke);
+  --side-active: #f3eee6;
+  --side-hover: #f7f3ed;
+  --side-line: #e6dfd3;
+  --toggle-on-bg: var(--ink);
+  --toggle-on-text: #ffffff;
+  --tone-neutral-bg: #efebe4;
+  --tone-neutral: #4a433b;
+  --tone-ok-bg: #e6efe7;
+  --tone-ok: #3f6b4a;
+  --tone-warn-bg: #f7ecd9;
+  --tone-warn: #8a5a14;
+  --tone-bad-bg: #f6e1dc;
+  --tone-bad: #9a3324;
+  --tone-bad-line: #e9c7bf;
+  --tone-info-bg: #e2edf1;
+  --tone-info: #3d5f6e;
+  --tone-gold-bg: #b8935a24;
+  --tone-gold: var(--champagne-deep);
+  --stat-accent-1: transparent;
+  --stat-accent-2: transparent;
+  --stat-accent-3: transparent;
+  --stat-accent-4: transparent;
+  --title-size: 34px;
+
+  /* HeroUI variables, from the tokens */
+  color-scheme: light;
+  --radius: 4px;
+  --field-radius: 4px;
+  --background: var(--page);
+  --foreground: var(--text);
+  --muted: var(--text-muted);
+  --surface: var(--panel);
+  --surface-foreground: var(--text);
+  --overlay: var(--panel);
+  --overlay-foreground: var(--text);
+  --accent: var(--ink);
+  --accent-foreground: #ffffff;
+  --accent-hover: #2a241c;
+  --accent-soft: #b8935a1f;
+  --accent-soft-foreground: var(--champagne-deep);
+  --default: #efebe4;
+  --default-foreground: var(--text);
+  --default-hover: #e7e1d7;
+  --border: var(--line);
+  --separator: var(--line);
+  --focus: var(--champagne);
+  --danger: var(--tone-bad);
+  --danger-foreground: #ffffff;
+  --danger-soft: var(--tone-bad-bg);
+  --danger-soft-foreground: var(--tone-bad);
+  --field-background: var(--panel);
+  --field-foreground: var(--text);
+  --field-placeholder: #a39a8f;
+  --field-border: #d9d0c2;
+  --field-border-width: 1px;
+  --field-shadow: none;
+  --segment: var(--panel);
+  --segment-foreground: var(--text);
+}
+
+/* ---- Look A: Noir Atelier ---- */
+:root[data-look="a"] {
+  color-scheme: dark;
+  --page: #0c0a07;
+  --panel: #15120e;
+  --text: #f1ebe1;
+  --text-muted: #a3988a;
+  --title: var(--champagne-light);
+  --line: #2b241c;
+  --row-line: #211b15;
+  --row-hover: #1b1611;
+  --deco: #5c4b36;
+  --track: #2b241c;
+  --note: #241d13;
+  --side-bg: #0c0a07;
+  --side-text: #f1ebe1;
+  --side-muted: #a3988a;
+  --side-active: #1f1912;
+  --side-hover: #17130e;
+  --side-line: #2b241c;
+  --toggle-on-bg: var(--champagne);
+  --toggle-on-text: var(--noir);
+  --tone-neutral-bg: #2a241d;
+  --tone-neutral: #cfc5b8;
+  --tone-ok-bg: #1d2a20;
+  --tone-ok: #93c19f;
+  --tone-warn-bg: #33270f;
+  --tone-warn: #e2b866;
+  --tone-bad-bg: #351a14;
+  --tone-bad: #eb8f7c;
+  --tone-bad-line: #5b2a20;
+  --tone-info-bg: #18282e;
+  --tone-info: #8fbccb;
+  --tone-gold-bg: #b8935a2e;
+  --tone-gold: var(--champagne-light);
+
+  --accent: var(--champagne);
+  --accent-foreground: var(--noir);
+  --accent-hover: var(--champagne-light);
+  --default: #241e17;
+  --default-hover: #2e261d;
+  --danger: #b4523f;
+  --field-background: #0f0c09;
+  --field-placeholder: #6f6559;
+  --field-border: #3a3026;
+}
+
+/* ---- Look C: Scent Atlas ---- */
+:root[data-look="c"] {
+  --page: #f6f1ea;
+  --panel: #fffdf9;
+  --line: #e8dfd1;
+  --row-line: #f1e9dd;
+  --row-hover: #fbf6ee;
+  --note: #f8efe0;
+  --side-bg: var(--ink);
+  --side-text: #f1ebe1;
+  --side-muted: #a3988a;
+  --side-active: #2a231b;
+  --side-hover: #1e1913;
+  --side-line: #2b241c;
+  --toggle-on-bg: var(--scent-woods);
+  --toggle-on-text: #ffffff;
+  --tone-ok-bg: #71aaae2e;
+  --tone-ok: #3d6f73;
+  --tone-warn-bg: #d1ab6433;
+  --tone-warn: #7d5a17;
+  --tone-bad-bg: #c7664c2b;
+  --tone-bad: #9c3f27;
+  --tone-info-bg: #7759451f;
+  --tone-info: var(--scent-woods);
+  --tone-gold-bg: #d1ab6433;
+  --tone-gold: #7d5a17;
+  --stat-accent-1: var(--scent-citrus);
+  --stat-accent-2: var(--scent-saffron);
+  --stat-accent-3: var(--scent-coastal);
+  --stat-accent-4: var(--scent-woods);
+  --title-size: 40px;
+
+  --accent: var(--champagne);
+  --accent-foreground: var(--noir);
+  --accent-hover: var(--scent-citrus);
+  --default: #efe6d8;
+  --default-hover: #e8dcc9;
+  --field-border: #dacdb9;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
+  --color-ink: var(--text);
+  --color-smoke: var(--text-muted);
+  --color-ash: var(--deco);
+  --color-champagne: var(--champagne);
+  --color-champagne-deep: var(--champagne-deep);
+  --color-line: var(--line);
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-track: var(--track);
+  --color-note: var(--note);
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--title-size);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--title);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sidebar and mobile bar follow the --side-* tokens (dark in looks A and C). */
+.side {
+  background: var(--side-bg);
+  color: var(--side-text);
+  border-color: var(--side-line);
+}
+.side .nav-link {
+  color: var(--side-muted);
+}
+.side .nav-link:hover {
+  background: var(--side-hover);
+  color: var(--side-text);
+}
+.side .nav-link[aria-current="page"] {
+  background: var(--side-active);
+  color: var(--side-text);
+  font-weight: 500;
+}
+:root[data-look="a"] .side .nav-link[aria-current="page"],
+:root[data-look="c"] .side .nav-link[aria-current="page"] {
+  color: var(--champagne-light);
+  box-shadow: inset 2px 0 0 var(--champagne);
+}
+.side .side-muted {
+  color: var(--side-muted);
+}
+
+/* Wordmark: the ink file on light grounds, the champagne one on dark grounds. */
+.logo .on-dark {
+  display: none;
+}
+:root[data-look="a"] .logo .on-light,
+:root[data-look="c"] .side .logo .on-light {
+  display: none;
+}
+:root[data-look="a"] .logo .on-dark,
+:root[data-look="c"] .side .logo .on-dark {
+  display: inline;
+}
+
+/* Selected toggle = filled, so the active choice is obvious. */
+[data-slot="toggle-button"][data-selected="true"] {
+  background: var(--toggle-on-bg);
+  color: var(--toggle-on-text);
+}
+
+/* Summary cards. In look C each one carries a scent colour across its top edge. */
+.stat-card {
+  border-top: 1px solid var(--line);
+}
+:root[data-look="c"] .stat-grid > .stat-card {
+  border-top-width: 3px;
+}
+:root[data-look="c"] .stat-grid > .stat-card:nth-child(1) {
+  border-top-color: var(--stat-accent-1);
+}
+:root[data-look="c"] .stat-grid > .stat-card:nth-child(2) {
+  border-top-color: var(--stat-accent-2);
+}
+:root[data-look="c"] .stat-grid > .stat-card:nth-child(3) {
+  border-top-color: var(--stat-accent-3);
+}
+:root[data-look="c"] .stat-grid > .stat-card:nth-child(4) {
+  border-top-color: var(--stat-accent-4);
+}
+
+/* Look A: primary buttons in the brand's gold gradient. */
+:root[data-look="a"] [data-slot="button"][data-variant="primary"],
+:root[data-look="a"] .button--primary {
+  background: linear-gradient(180deg, var(--champagne-light), var(--champagne));
+  color: var(--noir);
+}
+
+/* Plain data tables: dense, hairline rows, hover for clickable rows. */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.data-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--row-line);
+  vertical-align: middle;
+}
+.data-table tr[data-href] {
+  cursor: pointer;
+}
+.data-table tr[data-href]:hover td {
+  background: var(--row-hover);
+}
+.data-table .right {
+  text-align: right;
+}
+.data-table td.num {
+  white-space: nowrap;
+}

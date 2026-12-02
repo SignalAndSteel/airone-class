@@ -1,0 +1,166 @@
+/* ------------------------------------------------------------------ */
+/* The Lab look: apothecary layout. Off-white ground, grey hairlines,     */
+/* condensed uppercase titles, typewriter notes and printed labels.    */
+/* ------------------------------------------------------------------ */
+
+.draft-lab,
+:root:has(.draft-lab) {
+  --lab-ground: #f4f4f0;
+  --lab-paper: #ffffff;
+  --lab-ink: #14110d;
+  --lab-grey: #6c6a66;
+  --lab-rule: #d7d6d0;
+  --lab-rule-strong: #b9b7b0;
+  --lab-band: #191714;
+  --lab-button: #3b3a37;
+
+  color-scheme: light;
+  --radius: 0px;
+  --field-radius: 0px;
+  --background: var(--lab-ground);
+  --foreground: var(--lab-ink);
+  --surface: var(--lab-paper);
+  --surface-foreground: var(--lab-ink);
+  --overlay: var(--lab-paper);
+  --overlay-foreground: var(--lab-ink);
+  --backdrop: #14110d59;
+  --muted: var(--lab-grey);
+  --accent: var(--lab-ink);
+  --accent-foreground: #ffffff;
+  --accent-hover: #2a2722;
+  --default: #ebeae5;
+  --default-foreground: var(--lab-ink);
+  --default-hover: #e2e1db;
+  --border: var(--lab-rule);
+  --separator: var(--lab-rule);
+  --focus: var(--champagne-deep, #8a6a3a);
+  --field-background: var(--lab-paper);
+  --field-border: var(--lab-rule-strong);
+}
+
+.draft-lab,
+.lab-overlay {
+  --font-title: var(--font-archivo-narrow), "Archivo Narrow", "Arial Narrow", sans-serif;
+  --font-type: var(--font-courier-prime), "Courier Prime", "Courier New", monospace;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+.draft-lab {
+  min-height: 100vh;
+  background: var(--lab-ground);
+  color: var(--lab-ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.lab-overlay {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--lab-ink);
+}
+
+/* Condensed uppercase title: nav, product names, section heads. */
+.draft-lab .lab-title,
+.lab-overlay .lab-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.draft-lab .lab-nav {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Typewriter text: notes, taglines, labels, breadcrumbs. */
+.draft-lab .lab-type,
+.lab-overlay .lab-type {
+  font-family: var(--font-type);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.draft-lab .lab-link {
+  font-family: var(--font-type);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The grey utility button. */
+.draft-lab .lab-btn,
+.lab-overlay .lab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 0;
+  background: var(--lab-button);
+  color: #ffffff;
+  font-family: var(--font-title);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.draft-lab .lab-btn:hover,
+.lab-overlay .lab-btn:hover {
+  background: var(--lab-ink);
+}
+.draft-lab .lab-btn-line {
+  background: transparent;
+  color: var(--lab-ink);
+  box-shadow: inset 0 0 0 1px var(--lab-ink);
+}
+.draft-lab .lab-btn-line:hover {
+  background: var(--lab-ink);
+  color: #ffffff;
+}
+
+/* A hairline grid: the container draws the top/left rules, each cell its right/bottom. */
+.draft-lab .lab-grid {
+  border-top: 1px solid var(--lab-rule);
+  border-left: 1px solid var(--lab-rule);
+}
+.draft-lab .lab-grid > * {
+  border-right: 1px solid var(--lab-rule);
+  border-bottom: 1px solid var(--lab-rule);
+}
+
+/* The printed label on every bottle tile. */
+.draft-lab .lab-label,
+.lab-overlay .lab-label {
+  background: #fffffff2;
+  border: 1px solid var(--lab-ink);
+  font-family: var(--font-type);
+  color: var(--lab-ink);
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 8px 10px 7px;
+}
+.draft-lab .lab-label hr {
+  border: 0;
+  border-top: 1px solid var(--lab-ink);
+  margin: 5px -10px;
+}
+
+.draft-lab .lab-gutter {
+  padding-left: clamp(16px, 4vw, 48px);
+  padding-right: clamp(16px, 4vw, 48px);
+}
+
+/* Hide the scrollbar on the mobile nav strip while keeping it scrollable. */
+.draft-lab .lab-scroll-x {
+  scrollbar-width: none;
+}
+.draft-lab .lab-scroll-x::-webkit-scrollbar {
+  display: none;
+}

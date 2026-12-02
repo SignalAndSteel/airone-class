@@ -1,0 +1,104 @@
+/* Aironé live theme
+   Pulled from https://aironecollection.com/ on 2026-11-29.
+   Colors, type, and the wordmark match the current storefront.
+   Cormorant Garamond and Inter are loaded from Google Fonts (SIL Open Font License). */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap");
+
+:root {
+  --bone: #ffffff;
+  --ivory: #fafafa;
+  --ink: #14110d;
+  --noir: #0c0a07;
+  --smoke: #6b6258;
+  --ash: #ddd3c2;
+  --champagne: #b8935a;
+  --champagne-deep: #8a6a3a;
+  --champagne-light: #e8d2a4;
+  --ember: #6b2a14;
+
+  --scent-citrus: #d1ab64;   /* No. 1  orange · leather · sandalwood */
+  --scent-woods: #775945;    /* No. 2  sandalwood · cedar · amber */
+  --scent-saffron: #c7664c;  /* No. 3  saffron · jasmine · ambergris */
+  --scent-coastal: #71aaae;  /* No. 4  melon · tuberose · sandalwood */
+
+  --gradient-gold: linear-gradient(135deg, var(--champagne-light) 0%, var(--champagne) 35%, var(--champagne-deep) 70%, var(--champagne-light) 100%);
+  --gradient-gold-soft: linear-gradient(180deg, var(--champagne-light), var(--champagne));
+  --gradient-noir: linear-gradient(180deg, var(--noir) 0%, #1a1510 100%);
+  --gradient-bone: radial-gradient(ellipse 90% 70% at 50% 0%, #fff 0%, #fafafa 60%, #f2f2f2 100%);
+  --gradient-shimmer: linear-gradient(90deg, var(--champagne-deep) 0%, var(--champagne-light) 25%, var(--champagne-deep) 50%, var(--champagne-light) 75%, var(--champagne-deep) 100%);
+
+  --shadow-soft: 0 1px 30px #14110d0d;
+  --shadow-elevated: 0 30px 60px -20px #14110d2e, 0 8px 20px -8px #b8935a1f;
+  --shadow-gold: 0 12px 40px -12px var(--champagne-deep);
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --tracking-wordmark: 0.32em;
+  --tracking-eyebrow: 0.22em;
+  --tracking-button: 0.24em;
+  --tracking-link: 0.08em;
+
+  color: var(--ink);
+  background: var(--bone);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wordmark);
+  line-height: 1;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--champagne-deep);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 16px 36px;
+  border: 0;
+  border-radius: 0;
+  background: var(--gradient-gold-soft);
+  color: var(--noir);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  box-shadow: var(--shadow-gold);
+}
+
+.link-champagne {
+  display: inline-block;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--champagne);
+  font-size: 12px;
+  letter-spacing: var(--tracking-link);
+  text-transform: uppercase;
+}
+
+.hairline-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne) 20%, var(--champagne-light) 50%, var(--champagne) 80%, transparent);
+}

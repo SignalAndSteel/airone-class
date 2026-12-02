@@ -1,0 +1,131 @@
+"use client";
+
+import { Drawer, NumberField } from "@heroui/react";
+import Image from "next/image";
+import Link from "next/link";
+import { BULK_PERCENT_OFF, formatCents } from "./catalog";
+import { fontVars } from "./fonts";
+import { usePhotos } from "./bottle";
+import { Vessel } from "./vessel";
+import { useShop } from "./shop";
+
+import { FRAGRANCES } from "./links";
+
+export function Bag() {
+  const { lines, count, totals, setQty, remove, bagOpen, setBagOpen } = useShop();
+  const photos = usePhotos();
+
+  return (
+    <Drawer.Backdrop isOpen={bagOpen} onOpenChange={setBagOpen}>
+      <Drawer.Content placement="right">
+        <Drawer.Dialog className={`${fontVars} lab-overlay flex w-[92vw] max-w-md flex-col rounded-none bg-white p-0`}>
+          <Drawer.CloseTrigger />
+          <Drawer.Header className="border-b border-[var(--lab-rule)] px-6 py-5">
+            <Drawer.Heading className="lab-title text-[18px]">Your bag ({count})</Drawer.Heading>
+          </Drawer.Header>
+
+          <Drawer.Body className="min-h-0 flex-1 overflow-y-auto p-0">
+            {lines.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center gap-5 px-8 text-center">
+                <Vessel tone="#b9b7b0" height={130} />
+                <p className="lab-type text-[13px] text-[var(--lab-grey)]">your bag is empty…</p>
+                <Link href={FRAGRANCES} className="lab-btn" onClick={() => setBagOpen(false)}>
+                  Browse fragrances
+                </Link>
+              </div>
+            ) : (
+              <ul>
+                {lines.map((line) => (
+                  <li key={line.id} className="grid grid-cols-[72px_1fr] gap-4 border-b border-[var(--lab-rule)] px-6 py-5">
+                    <div className="flex h-24 items-end justify-center bg-[#ebeae5]">
+                      {line.image ? (
+                        <span className="relative block h-24 w-[72px] overflow-hidden">
+                          <Image src={line.image} alt="" fill sizes="72px" className="object-cover" />
+                        </span>
+                      ) : line.scentId && photos[line.scentId] ? (
+                        <span className="relative block h-24 w-[72px]">
+                          <Image src={photos[line.scentId]} alt="" fill sizes="72px" className="object-contain p-1 mix-blend-multiply" />
+                        </span>
+                      ) : (
+                        <Vessel tone={line.tone ?? "#b9b7b0"} height={84} label={false} />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <p className="lab-title text-[15px]">{line.name}</p>
+                        <p className="lab-type text-[13px]">{formatCents(line.unitCents * line.qty)}</p>
+                      </div>
+                      <p className="lab-type mt-1 text-[12px] text-[var(--lab-grey)]">{line.detail.toLowerCase()}</p>
+                      {line.cadence !== null && (
+                        <p className="lab-type text-[12px] text-[var(--lab-grey)]">refill: every {line.cadence} days</p>
+                      )}
+                      {line.note && <p className="lab-type text-[12px] text-[var(--lab-grey)]">{line.note.toLowerCase()}</p>}
+                      <div className="mt-3 flex items-center justify-between">
+                        <NumberField
+                          aria-label={`Quantity of ${line.name}`}
+                          value={line.qty}
+                          minValue={1}
+                          maxValue={12}
+                          onChange={(qty) => setQty(line.id, Number.isFinite(qty) ? qty : 1)}
+                        >
+                          <NumberField.Group className="h-8 rounded-none">
+                            <NumberField.DecrementButton />
+                            <NumberField.Input className="w-9 text-center" />
+                            <NumberField.IncrementButton />
+                          </NumberField.Group>
+                        </NumberField>
+                        <button type="button" className="lab-type text-[12px] underline underline-offset-2" onClick={() => remove(line.id)}>
+                          remove
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Drawer.Body>
+
+          {lines.length > 0 && (
+            <Drawer.Footer className="flex-col items-stretch gap-3 border-t border-[var(--lab-rule)] px-6 py-5">
+              <dl className="lab-type flex flex-col gap-1 text-[13px]">
+                <div className="flex justify-between">
+                  <dt>subtotal</dt>
+                  <dd>{formatCents(totals.subtotalCents)}</dd>
+                </div>
+                {totals.bundleCount > 0 && (
+                  <div className="flex justify-between">
+                    <dt>scent + system · $10 off each</dt>
+                    <dd>−{formatCents(totals.bundleCents)}</dd>
+                  </div>
+                )}
+                {totals.bulkEligible && (
+                  <div className="flex justify-between">
+                    <dt>bulk discount · {BULK_PERCENT_OFF}%</dt>
+                    <dd>−{formatCents(totals.bulkCents)}</dd>
+                  </div>
+                )}
+                <div className="flex justify-between">
+                  <dt>shipping</dt>
+                  <dd>{totals.shippingCents === 0 ? "free" : formatCents(totals.shippingCents)}</dd>
+                </div>
+              </dl>
+              <div className="flex items-baseline justify-between border-t border-[var(--lab-rule)] pt-3">
+                <span className="lab-title text-[14px]">Total</span>
+                <span className="lab-type text-[18px]">{formatCents(totals.totalCents)}</span>
+              </div>
+              <p className="lab-type text-[11px] text-[var(--lab-grey)]">
+                {totals.bulkEligible
+                  ? `${BULK_PERCENT_OFF}% off your entire purchase is applied at checkout.`
+                  : `add ${totals.itemsToBulk} more item${totals.itemsToBulk === 1 ? "" : "s"} to save ${BULK_PERCENT_OFF}% on your entire purchase.`}
+              </p>
+              <button type="button" className="lab-btn h-11 w-full" onClick={() => setBagOpen(false)}>
+                Checkout
+              </button>
+              <p className="lab-type text-center text-[11px] text-[var(--lab-grey)]">draft: checkout is not connected yet.</p>
+            </Drawer.Footer>
+          )}
+        </Drawer.Dialog>
+      </Drawer.Content>
+    </Drawer.Backdrop>
+  );
+}

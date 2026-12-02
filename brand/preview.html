@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aironé — logo and theme</title>
+  <link rel="stylesheet" href="theme.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, section { padding: 64px 40px; }
+    h2 { font-family: var(--font-display); font-weight: 400; font-size: 40px; margin: 0 0 28px; letter-spacing: -0.02em; }
+    .plate { display: grid; gap: 28px; }
+    .plate img { width: min(920px, 100%); height: auto; }
+    .on-noir { background: var(--gradient-noir); color: var(--bone); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .swatch { min-height: 108px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 12px; letter-spacing: 0.04em; }
+    .swatch span { opacity: 0.75; }
+    .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+    .mark { width: 72px; height: auto; }
+    .specimen { max-width: 760px; }
+    .hero-sample { font-size: clamp(46px, 8vw, 92px); color: var(--champagne-light); margin: 12px 0 0; }
+    .hero-sample em { font-style: italic; font-weight: 400; }
+    .meta { color: var(--smoke); font-size: 13px; max-width: 640px; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Pulled from aironecollection.com</p>
+    <h2>Wordmark</h2>
+    <p class="meta">Cormorant Garamond Medium, tracking 0.32em. The live site has no symbol file. These SVGs are the header mark, outlined so they don’t depend on the webfont.</p>
+    <div class="plate" style="margin-top: 36px">
+      <img src="logos/wordmark-ink.svg" alt="AIRONÉ ink" />
+      <img src="logos/wordmark-champagne.svg" alt="AIRONÉ champagne" />
+    </div>
+  </header>
+
+  <section class="on-noir">
+    <p class="eyebrow" style="color: var(--champagne-light)">On noir</p>
+    <div class="plate" style="margin-top: 28px">
+      <img src="logos/wordmark-bone.svg" alt="AIRONÉ bone" />
+      <img src="logos/wordmark-gold.svg" alt="AIRONÉ gold" />
+    </div>
+    <div class="row" style="margin-top: 36px">
+      <img class="mark" src="logos/mark-eacute-champagne.svg" alt="É" />
+      <div>
+        <p class="eyebrow" style="color: var(--champagne-light)">Accent mark</p>
+        <p style="margin: 8px 0 0; max-width: 420px; color: rgba(255,255,255,0.75)">The site has no favicon. This É is the same glyph from the wordmark, for a mark if you want one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Color</h2>
+    <div class="swatches" id="swatches"></div>
+    <h2 style="margin-top: 48px">Scent tones</h2>
+    <div class="swatches" id="scents"></div>
+  </section>
+
+  <section class="on-noir">
+    <p class="eyebrow" style="color: var(--champagne-light)">Aironé Signature</p>
+    <p class="display hero-sample">The art of<br><em>subtle luxury.</em></p>
+    <p style="max-width: 440px; color: rgba(255,255,255,0.7); margin-top: 24px">Four signature fragrance refills and the diffusion systems engineered to carry them.</p>
+    <div class="row" style="margin-top: 32px">
+      <a class="btn-gold" href="#">Shop the Signature Line <span>→</span></a>
+      <a class="link-champagne" style="color: rgba(255,255,255,0.8)" href="#">Explore The System</a>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Aironé Signature</p>
+    <h2 style="font-size: clamp(40px, 5.5vw, 72px)">The Signature Line.</h2>
+    <p class="meta">Body is Inter Light, 16px. Product names are Cormorant at 24px. Notes sit in smoke.</p>
+    <p style="font-family: var(--font-display); font-size: 24px; margin: 28px 0 4px">Aironé No. 1</p>
+    <p style="color: var(--smoke); font-size: 12px; margin: 0">orange · leather · sandalwood</p>
+  </section>
+  <script>
+    const colors = [
+      ["Bone", "#ffffff", "#14110d"],
+      ["Ivory", "#fafafa", "#14110d"],
+      ["Ash", "#ddd3c2", "#14110d"],
+      ["Smoke", "#6b6258", "#ffffff"],
+      ["Ink", "#14110d", "#ffffff"],
+      ["Noir", "#0c0a07", "#ffffff"],
+      ["Champagne light", "#e8d2a4", "#14110d"],
+      ["Champagne", "#b8935a", "#14110d"],
+      ["Champagne deep", "#8a6a3a", "#ffffff"],
+      ["Ember", "#6b2a14", "#ffffff"]
+    ];
+    const scents = [
+      ["No. 1 Citrus", "#d1ab64"],
+      ["No. 2 Woods", "#775945"],
+      ["No. 3 Saffron", "#c7664c"],
+      ["No. 4 Coastal", "#71aaae"]
+    ];
+    const paint = (id, items) => {
+      document.getElementById(id).innerHTML = items.map(([name, hex, fg]) =>
+        `<div class="swatch" style="background:${hex};color:${fg || "#14110d"}"><strong>${name}</strong><span>${hex}</span></div>`
+      ).join("");
+    };
+    paint("swatches", colors);
+    paint("scents", scents);
+  </script>
+</body>
+</html>

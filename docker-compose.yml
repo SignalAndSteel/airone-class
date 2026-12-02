@@ -1,0 +1,50 @@
+# Local development services. Production runs on Coolify.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: airone-db
+    environment:
+      POSTGRES_USER: airone
+      POSTGRES_PASSWORD: airone
+      POSTGRES_DB: airone
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - airone-db:/var/lib/postgresql/data
+      - ./backend/docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airone -d airone"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Storefront, served publicly at https://airone.demodev.dev through the Cloudflare Tunnel
+  # in ~/.cloudflared/airone.yml (which forwards to localhost:3000).
+  # Dev server with the source bind-mounted, so edits hot reload.
+  # Start with: docker compose up -d --build frontend
+  # After package-lock.json changes, rebuild and drop the modules volume:
+  #   docker compose up -d --build frontend && docker volume rm airone_frontend-node-modules
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    image: airone-frontend
+    container_name: airone-frontend
+    restart: unless-stopped
+    environment:
+      # See frontend/dev-cache.cjs. Stops Cloudflare caching dev chunks for four hours.
+      NODE_OPTIONS: --require=./dev-cache.cjs
+    ports:
+      - "127.0.0.1:3000:3100"
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+      - frontend-next:/app/.next
+      # next.config.ts reads the repo-root .env from the parent of /app.
+      - ./.env:/.env:ro
+    profiles: ["frontend"]
+
+volumes:
+  airone-db:
+  frontend-node-modules:
+  frontend-next:
